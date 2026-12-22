@@ -17,6 +17,7 @@ import OutlinedFlagIcon from "@mui/icons-material/OutlinedFlag";
 import HelpIcon from "@mui/icons-material/Help";
 import SettingsBrightnessIcon from "@mui/icons-material/SettingsBrightness";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
+import { Link } from "react-router-dom";
 
 const Container = styled.div`
   flex: 1 1 240px;
@@ -24,7 +25,6 @@ const Container = styled.div`
   height: 100vh;
   color: ${({ theme }) => theme.text};
   font-size: 14px;
-  font-family: "Roboto", Arial, sans-serif;
   position: sticky;
   top: 0;
   overflow-y: auto;
@@ -87,10 +87,12 @@ const Menu = ({ darkMode, setDarkMode }) => {
   return (
     <Container>
       <Wrapper>
-        <Logo>
-          <Img src={logo} />
-          TubeYou
-        </Logo>
+        <Link to="/" style={{ textDecoration: "none", color: "inherit" }}>
+          <Logo>
+            <Img src={logo} />
+            TubeYou
+          </Logo>
+        </Link>
         <Item>
           <HomeIcon />
           Home
