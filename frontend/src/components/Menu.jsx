@@ -20,15 +20,16 @@ import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 
 const Container = styled.div`
   flex: 1 1 240px;
-  background-color: #202020;
+  background-color: ${({ theme }) => theme.bg};
   height: 100vh;
-  color: white;
+  color: ${({ theme }) => theme.text};
   font-size: 14px;
   font-family: "Roboto", Arial, sans-serif;
   position: sticky;
   top: 0;
   overflow-y: auto;
   scrollbar-width: thin;
+  scrollbar-color: gray ${({ theme }) => theme.soft};
 `;
 
 const Wrapper = styled.div`
@@ -57,7 +58,7 @@ const Item = styled.div`
 
 const Hr = styled.hr`
   margin: 15px 0px;
-  border: 0.5px solid #373737;
+  border: 0.5px solid ${({ theme }) => theme.soft};
 `;
 
 const Login = styled.div``;
@@ -75,7 +76,7 @@ const Button = styled.button`
   gap: 5px;
 `;
 
-const Menu = () => {
+const Menu = ({ darkMode, setDarkMode }) => {
   return (
     <Container>
       <Wrapper>
@@ -150,7 +151,7 @@ const Menu = () => {
           <HelpIcon />
           Help
         </Item>
-        <Item>
+        <Item onClick={() => setDarkMode(!darkMode)}>
           <SettingsBrightnessIcon />
           Light Mode
         </Item>
